@@ -15,6 +15,8 @@ namespace ResilientSDKProxy.ScriptableObjects
         [SerializeField] private int failThreshold = 2;
         [Tooltip("API call cooldown seconds")]
         [SerializeField] private int cooldownSeconds = 10;
+        [Tooltip("API timeout milliseconds")]
+        [SerializeField] private int timeoutMilliseconds = 5;
         [Tooltip("Fixed thread hang in milliseconds")]
         [Range(500, 500)]
         [SerializeField] private long hangMilliseconds = 500;
@@ -27,6 +29,7 @@ namespace ResilientSDKProxy.ScriptableObjects
         public bool EnableLogs => enableLogs;
         public int FailThreshold  => failThreshold;
         public int CooldownSeconds  => cooldownSeconds;
+        public int TimeoutMilliseconds  => timeoutMilliseconds;
         public long HangMilliseconds => hangMilliseconds;
 
         public long SavedHitchTime

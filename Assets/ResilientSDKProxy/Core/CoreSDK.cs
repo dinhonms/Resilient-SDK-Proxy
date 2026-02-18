@@ -18,6 +18,11 @@ namespace ResilientSDKProxy.Core
             set => _instance.sdkConfigSo.CircuitBreakerState = value;
         }
 
+        private void OnDestroy()
+        {
+            DeInitializeComponents();
+        }
+
         private void Awake()
         {
             if (_instance == null)
@@ -46,9 +51,15 @@ namespace ResilientSDKProxy.Core
                 _analytics = new ResilientAnalytics(
                     sdkConfigSo.FailThreshold, 
                     sdkConfigSo.CooldownSeconds,
+                    sdkConfigSo.TimeoutMilliseconds,
                     sdkConfigSo.EnableLogs
                 );
             }
+        }
+
+        private void DeInitializeComponents()
+        {
+            _analytics?.Dispose();
         }
 
         public static ResilientAnalytics Analytics
